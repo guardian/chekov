@@ -307,6 +307,8 @@ func (cg *ConfigGenerator) generateServerBlock(route Route) []string {
 	requestHost := "$host"
 	if resolvedRoute.TargetHost == "127.0.0.1" && resolvedRoute.TargetPort == 18080 && protocol == "http" {
 		requestHost = "$chekov_request_authority"
+	} else if resolvedRoute.TargetHost == "127.0.0.1" && verifyName != "$host" && verifyName != "" {
+		requestHost = verifyName
 	}
 
 	proxyLocation := []string{

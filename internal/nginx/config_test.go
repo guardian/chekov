@@ -102,3 +102,22 @@ func TestApplyRoutesIfChangedSkipsLoadedConfig(t *testing.T) {
 		t.Fatalf("routes not updated: %+v", routes)
 	}
 }
+
+func TestSSMTunnelForwardsRemoteHost(t *testing.T) {
+	generator := NewConfigGenerator("", "", "")
+	route := Route{
+		Hostname:   "router.local.dev-gutools.co.uk",
+		TargetHost: "127.0.0.1",
+		TargetPort: 40000,
+		Protocol:   "https",
+		VerifySSL:  true,
+		VerifyName: "router-v2-code.gu-web.net",
+	}
+	config := strings.Join(generator.generateServerBlock(route), "\n")
+	if strings.Count(config, "proxy_set_header Host router-v2-code.gu-web.net;") != 2 {
+		t.Fatalf("tunnel route should forward the remote ALB host, got:\n%s", config)
+	}
+	if !strings.Contains(config, "proxy_ssl_name router-v2-code.gu-web.net;") {
+		t.Fatalf("tunnel route should verify the remote ALB TLS name, got:\n%s", config)
+	}
+}
