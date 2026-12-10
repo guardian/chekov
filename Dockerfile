@@ -23,7 +23,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 # Install required tools
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends nginx openssl curl ca-certificates mkcert awscli \
+    && apt-get install -y --no-install-recommends nginx openssl curl ca-certificates mkcert awscli bash-completion \
     && ARCH="$(uname -m)" \
     && case "$ARCH" in \
         x86_64) PLUGIN_ARCH="ubuntu_64bit" ;; \
